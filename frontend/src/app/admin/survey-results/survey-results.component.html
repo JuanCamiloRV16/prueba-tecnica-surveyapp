@@ -1,0 +1,68 @@
+<div class="results-page">
+  <header class="results-header">
+    <a routerLink="/admin" class="back-link">← Volver al dashboard</a>
+    @if (results) {
+      <h1>📈 Resultados: {{ results.title }}</h1>
+      <div class="results-meta">
+        <span class="badge">{{ results.totalResponses }} respuestas totales</span>
+        <span class="live-badge">🔴 En vivo</span>
+      </div>
+    }
+  </header>
+
+  @if (loading) {
+    <div class="loading">Cargando resultados...</div>
+  } @else if (!results) {
+    <div class="loading">No se encontraron resultados</div>
+  } @else {
+    <div class="results-grid">
+      @for (q of results.questions; track q.questionId) {
+        <div class="result-card">
+          <div class="card-header">
+            <h3>{{ q.text }}</h3>
+            <span class="type-badge">
+              @switch (q.type) {
+                @case ('MULTIPLE_CHOICE') { Opción múltiple }
+                @case ('FREE_TEXT') { Texto libre }
+                @case ('SCALE') { Escala }
+                @case ('YES_NO') { Sí/No }
+              }
+            </span>
+          </div>
+          <p class="answer-count">{{ q.totalAnswers }} respuestas</p>
+
+          @if (q.type === 'MULTIPLE_CHOICE' || q.type === 'YES_NO' || q.type === 'SCALE') {
+            @if (getChartConfig(q.questionId); as config) {
+              <div class="chart-container">
+                <canvas baseChart
+                  [type]="config.type"
+                  [data]="config.data!"
+                  [options]="config.options!">
+                </canvas>
+              </div>
+            }
+          }
+
+          @if (q.type === 'SCALE' && q.data.average !== undefined) {
+            <div class="average-display">
+              Promedio: <strong>{{ q.data.average }}</strong> / 10
+            </div>
+          }
+
+          @if (q.type === 'FREE_TEXT') {
+            <div class="text-responses">
+              @if (q.data.responses.length === 0) {
+                <p class="no-data">Sin respuestas aún</p>
+              }
+              @for (r of q.data.responses; track r.text) {
+                <div class="text-bubble">
+                  <p>{{ r.text }}</p>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>

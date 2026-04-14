@@ -1,0 +1,64 @@
+<div class="dashboard">
+  <header class="dashboard-header">
+    <div class="header-left">
+      <h1>📊 SurveyApp</h1>
+    </div>
+    <div class="header-right">
+      <a routerLink="/admin/surveys/new" class="btn btn-primary">+ Nueva Encuesta</a>
+      <button class="btn btn-outline" (click)="logout()">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="dashboard-content">
+    <h2>Mis Encuestas</h2>
+
+    @if (loading) {
+      <div class="loading">Cargando encuestas...</div>
+    } @else if (errorMsg) {
+      <div class="empty-state" style="color:red;">
+        <p>{{ errorMsg }}</p>
+        <button class="btn btn-primary" (click)="loadSurveys()">Reintentar</button>
+      </div>
+    } @else if (surveys.length === 0) {
+      <div class="empty-state">
+        <p>No tienes encuestas aún.</p>
+        <a routerLink="/admin/surveys/new" class="btn btn-primary">Crear primera encuesta</a>
+      </div>
+    } @else {
+      <div class="survey-grid">
+        @for (survey of surveys; track survey.id) {
+          <div class="survey-card" [class.inactive]="!survey.isActive">
+            <div class="card-header">
+              <h3>{{ survey.title }}</h3>
+              <span class="badge" [class.active]="survey.isActive">
+                {{ survey.isActive ? 'Activa' : 'Inactiva' }}
+              </span>
+            </div>
+            <p class="description">{{ survey.description || 'Sin descripción' }}</p>
+            <div class="card-meta">
+              <span>{{ (survey.questions && survey.questions.length) || 0 }} preguntas</span>
+              <span>{{ survey.createdAt | date:'short' }}</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-sm btn-outline" (click)="copyLink(survey.slug!)">
+                {{ copiedSlug === survey.slug ? '✓ Copiado' : '🔗 Copiar Link' }}
+              </button>
+              <a [routerLink]="['/admin/surveys', survey.id, 'results']" class="btn btn-sm btn-info">
+                📈 Resultados
+              </a>
+              <a [routerLink]="['/admin/surveys', survey.id, 'edit']" class="btn btn-sm btn-outline">
+                ✏️ Editar
+              </a>
+              <button class="btn btn-sm" [class.btn-success]="!survey.isActive" [class.btn-warning]="survey.isActive" (click)="toggleActive(survey)">
+                {{ survey.isActive ? '⏸ Desactivar' : '▶ Activar' }}
+              </button>
+              <button class="btn btn-sm btn-danger" (click)="deleteSurvey(survey)">
+                🗑 Eliminar
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </main>
+</div>

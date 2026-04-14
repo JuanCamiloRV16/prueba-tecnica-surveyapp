@@ -1,0 +1,9 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "npx tsc": true,
+        "/^cd \"/Users/RODVEL/Documents/Prueba Tecnica - Aplicación Encuestas/frontend\" && cat angular\\.json \\| python3 -c \"\nimport json,sys\nd=json\\.load\\(sys\\.stdin\\)\nbuild = d\\['projects'\\]\\['frontend'\\]\\['architect'\\]\\['build'\\]\nprint\\('Builder:', build\\.get\\('builder'\\)\\)\nopts = build\\.get\\('options', \\{\\}\\)\nprint\\('SSR:', opts\\.get\\('ssr'\\)\\)\nprint\\('Server:', opts\\.get\\('server'\\)\\)\nprint\\('Prerender:', opts\\.get\\('prerender'\\)\\)\nprint\\('OutputMode:', opts\\.get\\('outputMode'\\)\\)\n\" 2>&1$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}

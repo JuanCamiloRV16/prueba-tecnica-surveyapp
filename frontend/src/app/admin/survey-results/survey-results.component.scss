@@ -1,0 +1,128 @@
+.results-page {
+  min-height: 100vh;
+  background: #f5f7fa;
+  padding-bottom: 3rem;
+}
+
+.results-header {
+  background: white;
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  margin-bottom: 2rem;
+
+  .back-link { color: #667eea; text-decoration: none; font-size: 0.9rem; }
+  h1 { margin: 0.5rem 0 0.5rem; font-size: 1.4rem; }
+
+  .results-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+}
+
+.badge {
+  background: #e8f0fe;
+  color: #1a73e8;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.live-badge {
+  font-size: 0.85rem;
+  color: #c33;
+  font-weight: 600;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.results-grid {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.result-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.3rem;
+
+    h3 { margin: 0; font-size: 1.1rem; }
+  }
+
+  .type-badge {
+    background: #f0f0f0;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    color: #666;
+    white-space: nowrap;
+  }
+
+  .answer-count {
+    color: #888;
+    font-size: 0.85rem;
+    margin: 0 0 1rem;
+  }
+}
+
+.chart-container {
+  position: relative;
+  max-height: 300px;
+  margin-bottom: 1rem;
+}
+
+.average-display {
+  text-align: center;
+  padding: 1rem;
+  background: #f8f9fb;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  color: #444;
+
+  strong {
+    font-size: 1.6rem;
+    color: #667eea;
+  }
+}
+
+.text-responses {
+  max-height: 300px;
+  overflow-y: auto;
+
+  .text-bubble {
+    background: #f8f9fb;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    border-left: 3px solid #667eea;
+
+    p { margin: 0; font-size: 0.9rem; color: #333; }
+  }
+
+  .no-data {
+    color: #999;
+    text-align: center;
+    padding: 1rem;
+  }
+}
+
+.loading { text-align: center; padding: 3rem; color: #666; }
+
+@media (max-width: 600px) {
+  .result-card .card-header { flex-direction: column; gap: 0.5rem; }
+}

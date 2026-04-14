@@ -1,0 +1,118 @@
+<div class="form-page">
+  <header class="form-header">
+    <a routerLink="/admin" class="back-link">← Volver al dashboard</a>
+    <h1>{{ isEditMode ? 'Editar Encuesta' : 'Nueva Encuesta' }}</h1>
+  </header>
+
+  @if (loading) {
+    <div class="loading">Cargando encuesta...</div>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="survey-form">
+      <div class="form-section">
+        <div class="form-group">
+          <label for="title">Título de la Encuesta *</label>
+          <input id="title" formControlName="title" placeholder="Ej: Encuesta de satisfacción" />
+        </div>
+        <div class="form-group">
+          <label for="description">Descripción</label>
+          <textarea id="description" formControlName="description" rows="3" placeholder="Describe brevemente tu encuesta"></textarea>
+        </div>
+      </div>
+
+      <div class="questions-section">
+        <div class="section-header">
+          <h2>Preguntas</h2>
+          <button type="button" class="btn btn-primary" (click)="addQuestion()">+ Agregar Pregunta</button>
+        </div>
+
+        @if (questions.length === 0) {
+          <div class="empty-questions">
+            <p>Agrega al menos una pregunta para tu encuesta.</p>
+          </div>
+        }
+
+        <div formArrayName="questions">
+          @for (q of questions.controls; track q; let qi = $index) {
+            <div class="question-card" [formGroupName]="qi">
+              <div class="question-header">
+                <span class="question-number">{{ qi + 1 }}</span>
+                <div class="question-title-row">
+                  <input formControlName="text" placeholder="Escribe tu pregunta" class="question-input" />
+                  <button type="button" class="btn btn-danger btn-sm" (click)="removeQuestion(qi)">✕</button>
+                </div>
+              </div>
+
+              <div class="question-config">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Tipo de pregunta</label>
+                    <select formControlName="type" (change)="onTypeChange(qi)">
+                      @for (t of questionTypes; track t.value) {
+                        <option [value]="t.value">{{ t.label }}</option>
+                      }
+                    </select>
+                  </div>
+                  <div class="form-group checkbox-group">
+                    <label>
+                      <input type="checkbox" formControlName="required" />
+                      Obligatoria
+                    </label>
+                  </div>
+                </div>
+
+                @if (q.get('type')?.value === 'MULTIPLE_CHOICE') {
+                  <div class="options-section" formArrayName="options">
+                    <label>Opciones de respuesta:</label>
+                    @for (opt of getOptions(qi).controls; track opt; let oi = $index) {
+                      <div class="option-row" [formGroupName]="oi">
+                        <span class="option-bullet">{{ oi + 1 }}.</span>
+                        <input formControlName="text" [placeholder]="'Opción ' + (oi + 1)" />
+                        <button type="button" class="btn-icon" (click)="removeOption(qi, oi)" [disabled]="getOptions(qi).length <= 2">✕</button>
+                      </div>
+                    }
+                    <button type="button" class="btn btn-outline btn-sm" (click)="addOption(qi)">+ Agregar opción</button>
+                  </div>
+                }
+
+                @if (q.get('type')?.value === 'SCALE') {
+                  <div class="type-preview">
+                    <p class="preview-label">Vista previa: Escala del 1 al 10</p>
+                    <div class="scale-preview">
+                      @for (n of [1,2,3,4,5,6,7,8,9,10]; track n) {
+                        <span class="scale-num">{{ n }}</span>
+                      }
+                    </div>
+                  </div>
+                }
+
+                @if (q.get('type')?.value === 'YES_NO') {
+                  <div class="type-preview">
+                    <p class="preview-label">Vista previa:</p>
+                    <div class="yesno-preview">
+                      <span class="yesno-opt">✓ Sí</span>
+                      <span class="yesno-opt">✗ No</span>
+                    </div>
+                  </div>
+                }
+
+                @if (q.get('type')?.value === 'FREE_TEXT') {
+                  <div class="type-preview">
+                    <p class="preview-label">Vista previa: Campo de texto libre</p>
+                    <div class="text-preview"></div>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <a routerLink="/admin" class="btn btn-outline">Cancelar</a>
+        <button type="submit" class="btn btn-primary" [disabled]="form.invalid || saving || questions.length === 0">
+          {{ saving ? 'Guardando...' : (isEditMode ? 'Actualizar Encuesta' : 'Crear Encuesta') }}
+        </button>
+      </div>
+    </form>
+  }
+</div>

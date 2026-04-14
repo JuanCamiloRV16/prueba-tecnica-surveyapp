@@ -1,0 +1,97 @@
+<div class="respond-page">
+  @if (loading) {
+    <div class="loading-container">
+      <div class="loading">Cargando encuesta...</div>
+    </div>
+  } @else if (notFound) {
+    <div class="not-found-container">
+      <div class="not-found-card">
+        <h1>😕</h1>
+        <h2>Encuesta no encontrada</h2>
+        <p>Esta encuesta no existe o ya no está activa.</p>
+      </div>
+    </div>
+  } @else if (survey) {
+    <div class="survey-container">
+      <div class="survey-header">
+        <h1>{{ survey.title }}</h1>
+        @if (survey.description) {
+          <p>{{ survey.description }}</p>
+        }
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        @if (error) {
+          <div class="error-message">{{ error }}</div>
+        }
+
+        <div class="form-group name-field">
+          <label for="name">Tu nombre (opcional)</label>
+          <input id="name" formControlName="respondentName" placeholder="Nombre" />
+        </div>
+
+        <div formArrayName="answers">
+          @for (q of survey.questions; track q.id; let qi = $index) {
+            <div class="question-card" [formGroupName]="qi">
+              <div class="question-text">
+                <span class="q-number">{{ qi + 1 }}</span>
+                <h3>
+                  {{ q.text }}
+                  @if (q.required) { <span class="required">*</span> }
+                </h3>
+              </div>
+
+              @switch (q.type) {
+                @case ('MULTIPLE_CHOICE') {
+                  <div class="options-list">
+                    @for (opt of q.options; track opt.id) {
+                      <label class="option-item">
+                        <input type="radio" formControlName="optionId" [value]="opt.id" />
+                        <span class="option-label">{{ opt.text }}</span>
+                      </label>
+                    }
+                  </div>
+                }
+                @case ('FREE_TEXT') {
+                  <textarea formControlName="textValue" placeholder="Escribe tu respuesta aquí..." rows="3"></textarea>
+                }
+                @case ('SCALE') {
+                  <div class="scale-input">
+                    <div class="scale-labels">
+                      <span>1 (Mínimo)</span>
+                      <span>10 (Máximo)</span>
+                    </div>
+                    <div class="scale-options">
+                      @for (n of [1,2,3,4,5,6,7,8,9,10]; track n) {
+                        <label class="scale-item" [class.selected]="answers.at(qi).get('numericValue')?.value == n">
+                          <input type="radio" formControlName="numericValue" [value]="n" />
+                          <span>{{ n }}</span>
+                        </label>
+                      }
+                    </div>
+                  </div>
+                }
+                @case ('YES_NO') {
+                  <div class="yesno-input">
+                    <label class="yesno-item" [class.selected]="answers.at(qi).get('yesNoValue')?.value === 'sí'">
+                      <input type="radio" formControlName="yesNoValue" value="sí" />
+                      <span>👍 Sí</span>
+                    </label>
+                    <label class="yesno-item" [class.selected]="answers.at(qi).get('yesNoValue')?.value === 'no'">
+                      <input type="radio" formControlName="yesNoValue" value="no" />
+                      <span>👎 No</span>
+                    </label>
+                  </div>
+                }
+              }
+            </div>
+          }
+        </div>
+
+        <button type="submit" class="btn-submit" [disabled]="submitting">
+          {{ submitting ? 'Enviando...' : 'Enviar Respuestas' }}
+        </button>
+      </form>
+    </div>
+  }
+</div>
