@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import {
   ReactiveFormsModule,
   FormBuilder,
@@ -14,7 +13,7 @@ import { ToastService } from '../../core/toast.service';
 @Component({
   selector: 'app-survey-form',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterModule],
+  imports: [ReactiveFormsModule, RouterModule],
   templateUrl: './survey-form.component.html',
   styleUrl: './survey-form.component.scss',
 })

@@ -4,7 +4,7 @@ import {
   BadRequestException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository, DataSource } from 'typeorm';
+import { Repository } from 'typeorm';
 import { Survey, Question, Option, Response, Answer, QuestionType } from './entities';
 import { CreateSurveyDto } from './dto/create-survey.dto';
 import { UpdateSurveyDto } from './dto/update-survey.dto';
@@ -18,7 +18,6 @@ export class SurveysService {
     @InjectRepository(Option) private optionRepo: Repository<Option>,
     @InjectRepository(Response) private responseRepo: Repository<Response>,
     @InjectRepository(Answer) private answerRepo: Repository<Answer>,
-    private dataSource: DataSource,
   ) {}
 
   private generateSlug(title: string): string {

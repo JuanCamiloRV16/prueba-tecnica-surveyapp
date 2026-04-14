@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, FormArray } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { SurveyService, SurveyData, SubmitAnswer } from '../../core/survey.service';
@@ -7,7 +6,7 @@ import { SurveyService, SurveyData, SubmitAnswer } from '../../core/survey.servi
 @Component({
   selector: 'app-survey-respond',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [ReactiveFormsModule],
   templateUrl: './survey-respond.component.html',
   styleUrl: './survey-respond.component.scss',
 })

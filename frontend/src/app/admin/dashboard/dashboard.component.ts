@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { Router, RouterModule } from '@angular/router';
+import { RouterModule } from '@angular/router';
 import { SurveyService, SurveyData } from '../../core/survey.service';
 import { AuthService } from '../../core/auth.service';
 import { ToastService } from '../../core/toast.service';
@@ -9,7 +8,7 @@ import { ConfirmService } from '../../core/confirm.service';
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [RouterModule],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss',
 })
@@ -22,7 +21,6 @@ export class DashboardComponent implements OnInit {
   constructor(
     private surveyService: SurveyService,
     private authService: AuthService,
-    private router: Router,
     private toast: ToastService,
     private confirm: ConfirmService
   ) {}
@@ -82,6 +80,15 @@ export class DashboardComponent implements OnInit {
     this.copiedSlug = slug;
     this.toast.info('Link copiado al portapapeles');
     setTimeout(() => (this.copiedSlug = ''), 2000);
+  }
+
+  formatDate(dateStr?: string): string {
+    if (!dateStr) return '';
+    return new Date(dateStr).toLocaleString('es-CO', {
+      timeZone: 'America/Bogota',
+      day: '2-digit', month: '2-digit', year: 'numeric',
+      hour: 'numeric', minute: '2-digit', hour12: true
+    });
   }
 
   logout() {

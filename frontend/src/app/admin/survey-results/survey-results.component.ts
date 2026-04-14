@@ -1,5 +1,4 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { BaseChartDirective } from 'ng2-charts';
 import { ChartConfiguration, ChartType } from 'chart.js';
@@ -10,7 +9,7 @@ import { WebSocketService } from '../../core/websocket.service';
 @Component({
   selector: 'app-survey-results',
   standalone: true,
-  imports: [CommonModule, RouterModule, BaseChartDirective],
+  imports: [RouterModule, BaseChartDirective],
   templateUrl: './survey-results.component.html',
   styleUrl: './survey-results.component.scss',
 })

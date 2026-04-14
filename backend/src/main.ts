@@ -1,4 +1,8 @@
 import 'reflect-metadata';
+import * as pg from 'pg';
+// Force pg driver to parse timestamps without timezone as UTC (not local time)
+pg.types.setTypeParser(1114, (str: string) => new Date(str + 'Z'));
+
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 import { AppModule } from './app.module';

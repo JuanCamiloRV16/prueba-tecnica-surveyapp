@@ -37,7 +37,7 @@
             <p class="description">{{ survey.description || 'Sin descripción' }}</p>
             <div class="card-meta">
               <span>{{ (survey.questions && survey.questions.length) || 0 }} preguntas</span>
-              <span>{{ survey.createdAt | date:'short' }}</span>
+              <span>{{ formatDate(survey.createdAt) }}</span>
             </div>
             <div class="card-actions">
               <button class="btn btn-sm btn-outline" (click)="copyLink(survey.slug!)">

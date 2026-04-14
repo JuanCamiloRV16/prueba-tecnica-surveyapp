@@ -19,6 +19,9 @@ import { SurveysModule } from './surveys/surveys.module';
         database: config.get('DB_NAME', 'surveys_db'),
         autoLoadEntities: true,
         synchronize: true,
+        extra: {
+          options: '-c timezone=UTC',
+        },
       }),
     }),
     AuthModule,
